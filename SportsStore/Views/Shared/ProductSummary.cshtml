@@ -1,0 +1,39 @@
+@model Product
+
+@{
+    var images = new Dictionary<string, string>
+    {
+        @*pics are just example sir *@
+        { "Watersports", "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop&auto=format" },
+        { "Soccer",      "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=400&h=300&fit=crop&auto=format" },
+        { "Chess",       "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=400&h=300&fit=crop&auto=format" },
+        { "Running",     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop&auto=format" },
+        { "Cycling",     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&auto=format" },
+        { "Basketball",  "https://images.unsplash.com/photo-1546519638405-a9d1b6d54d04?w=400&h=300&fit=crop&auto=format" },
+        { "Tennis",      "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=400&h=300&fit=crop&auto=format" },
+        { "Swimming",    "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&h=300&fit=crop&auto=format" },
+    };
+    string imgUrl = images.ContainsKey(Model.Category)
+        ? images[Model.Category]
+        : "https://images.unsplash.com/photo-1461897104016-0b3b00cc81ee?w=400&h=300&fit=crop&auto=format";
+}
+
+<div class="product-card">
+    <div class="card-img-wrap">
+        <img src="@imgUrl" alt="@Model.Name" loading="lazy" />
+        <div class="category-badge">@Model.Category</div>
+    </div>
+    <div class="card-body">
+        <div class="product-name">@Model.Name</div>
+        <div class="product-desc">@Model.Description</div>
+        <div class="card-footer">
+            <div class="product-price">@Model.Price.ToString("c")</div>
+            <form id="product-@Model.ProductID" asp-page="/Cart" method="post">
+                <input type="hidden" asp-for="ProductID" />
+                <input type="hidden" name="returnUrl"
+                       value="@ViewContext.HttpContext.Request.PathAndQuery()" />
+                <button type="submit" class="btn-add-cart">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+</div>

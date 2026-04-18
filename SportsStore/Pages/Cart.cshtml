@@ -1,0 +1,95 @@
+@page
+@using static SportsStore.Models.Cart
+@model CartModel
+
+@{
+    ViewData["Title"] = "Your Cart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var images = new Dictionary<string, string>
+    {
+        { "Watersports", "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=80&h=80&fit=crop&auto=format" },
+        { "Soccer",      "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=80&h=80&fit=crop&auto=format" },
+        { "Chess",       "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=80&h=80&fit=crop&auto=format" },
+        { "Running",     "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&h=80&fit=crop&auto=format" },
+        { "Cycling",     "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=80&h=80&fit=crop&auto=format" },
+        { "Basketball",  "https://images.unsplash.com/photo-1546519638405-a9d1b6d54d04?w=80&h=80&fit=crop&auto=format" },
+        { "Tennis",      "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=80&h=80&fit=crop&auto=format" },
+        { "Swimming",    "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=80&h=80&fit=crop&auto=format" },
+    };
+}
+
+<div class="hero-bar">
+    <div>
+        <h2>Your Cart</h2>
+        <p>Yay! You're almost there. Review your items before checkout</p>
+    </div>
+</div>
+
+@if (Model.Cart == null || !Model.Cart.Lines.Any())
+{
+    <div class="empty-state">
+        <span class="empty-icon">🛒</span>
+        <h3>Your cart is empty</h3>
+        <p>Head back to the store and grab some gear!</p>
+        <a asp-controller="Home" asp-action="Index" class="btn-ocean-primary">Continue Shopping</a>
+    </div>
+}
+else
+{
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th style="width:70px"></th>
+                <th>Item</th>
+                <th style="text-align:center">Qty</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var line in Model.Cart.Lines)
+            {
+                string img = images.ContainsKey(line.Product.Category)
+                    ? images[line.Product.Category]
+                    : "https://images.unsplash.com/photo-1461897104016-0b3b00cc81ee?w=80&h=80&fit=crop&auto=format";
+                <tr>
+                    <td>
+                        <img src="@img" alt="@line.Product.Name" class="cart-item-img" />
+                    </td>
+                    <td>
+                        <div style="font-weight:600">@line.Product.Name</div>
+                        <div style="font-size:12px;color:var(--muted)">@line.Product.Category</div>
+                    </td>
+                    <td style="text-align:center"><strong>@line.Quantity</strong></td>
+                    <td>@line.Product.Price.ToString("c")</td>
+                    <td class="cart-total-cell">@((line.Quantity * line.Product.Price).ToString("c"))</td>
+                    <td>
+                        <form asp-page-handler="Remove" method="post">
+                            <input type="hidden" name="ProductID" value="@line.Product.ProductID" />
+                            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                            <button type="submit" class="btn-remove">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align:right;padding-right:16px;font-weight:700;color:var(--muted);padding-top:20px;border-top:2px solid var(--border);font-size:15px">
+                    Order Total:
+                </td>
+                <td class="cart-total-cell" style="border-top:2px solid var(--border);padding-top:20px">
+                    @Model.Cart.ComputeTotalValue().ToString("c")
+                </td>
+                <td style="border-top:2px solid var(--border)"></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="cart-actions">
+        <a href="@Model.ReturnUrl" class="btn-ocean-outline">← Continue Shopping</a>
+        <a asp-action="Checkout" asp-controller="Order" class="btn-ocean-primary">Proceed to Checkout →</a>
+    </div>
+}

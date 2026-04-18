@@ -1,0 +1,37 @@
+@model ProductsListViewModel
+
+@{
+    ViewData["Title"] = Model.CurrentCategory ?? "All Products";
+    string heroTitle = Model.CurrentCategory ?? "All Products";
+    string heroSub = Model.CurrentCategory != null
+        ? $" Explore {Model.CurrentCategory} Gear"
+        : "Dive into our complete collection of sports essentials.";
+    int totalItems = Model.PagingInfo.TotalItems;
+}
+
+<div class="hero-bar">
+    <div>
+        <h2>@heroTitle</h2>
+        <p>@heroSub</p>
+    </div>
+    <div class="product-count-badge">
+        @totalItems product@(totalItems != 1 ? "s" : "")
+    </div>
+</div>
+
+<div class="product-grid">
+    @foreach (var p in Model.Products ?? Enumerable.Empty<Product>())
+    {
+        <partial name="ProductSummary" model="p" />
+    }
+</div>
+
+<div class="pagination-wrap"
+     page-model="@Model.PagingInfo"
+     page-action="Index"
+     page-classes-enabled="true"
+     page-class="page-link-btn"
+     page-class-normal=""
+     page-class-selected="btn-primary"
+     page-url-category="@Model.CurrentCategory!">
+</div>

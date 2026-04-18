@@ -1,0 +1,23 @@
+@page
+@{
+    ViewData["Title"] = "Order Complete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="completed-wrap">
+    <div class="completed-icon">
+        <svg viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+    </div>
+    <h2>Order Complete!</h2>
+    <p>Thanks for shopping with Sports Store.</p>
+    <p>Order <strong>#@OrderId</strong> has been placed successfully.</p>
+    <p style="font-size:13px;margin-bottom:32px">We’ll deliver your gear in no time—ride the wave!</p>
+    <a asp-controller="Home" asp-action="Index" class="btn-ocean-primary">Continue Shopping</a>
+</div>
+
+@functions {
+    [Microsoft.AspNetCore.Mvc.BindProperty(SupportsGet = true)]
+    public string? OrderId { get; set; }
+}

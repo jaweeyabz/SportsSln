@@ -1,0 +1,91 @@
+@model Order
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="hero-bar">
+    <div>
+        <h2>Checkout</h2>
+        <p>Enter your details and we'll ship your gear right away!</p>
+    </div>
+</div>
+
+@* Validation summary — always visible when there are errors *@
+<div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+<div class="checkout-wrap">
+    <form asp-action="Checkout" method="post">
+
+        <div class="form-section">
+            <h3>Ship To</h3>
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input asp-for="Name" class="form-control" placeholder="e.g. Maria Santos" />
+                <span asp-validation-for="Name" class="field-validation-error"></span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Address</h3>
+            <div class="form-group">
+                <label>Address Line 1 *</label>
+                <input asp-for="Linel" class="form-control" placeholder="Street address" />
+                <span asp-validation-for="Linel" class="field-validation-error"></span>
+            </div>
+            <div class="form-group">
+                <label>Address Line 2</label>
+                <input asp-for="Line2" class="form-control" placeholder="Apartment, suite, etc. (optional)" />
+            </div>
+            <div class="form-group">
+                <label>Address Line 3</label>
+                <input asp-for="Line3" class="form-control" placeholder="Additional info (optional)" />
+            </div>
+            <div class="form-two-col">
+                <div class="form-group">
+                    <label>City *</label>
+                    <input asp-for="City" class="form-control" placeholder="e.g. Cebu City" />
+                    <span asp-validation-for="City" class="field-validation-error"></span>
+                </div>
+                <div class="form-group">
+                    <label>State / Region *</label>
+                    <input asp-for="State" class="form-control" placeholder="e.g. Cebu" />
+                    <span asp-validation-for="State" class="field-validation-error"></span>
+                </div>
+            </div>
+            <div class="form-two-col">
+                <div class="form-group">
+                    <label>ZIP / Postal Code</label>
+                    <input asp-for="Zip" class="form-control" placeholder="e.g. 6000" />
+                </div>
+                <div class="form-group">
+                    <label>Country *</label>
+                    <input asp-for="Country" class="form-control" placeholder="e.g. Philippines" />
+                    <span asp-validation-for="Country" class="field-validation-error"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Options</h3>
+            <div class="gift-row">
+                <input asp-for="GiftWrap" type="checkbox" id="giftWrapCheck"
+                       style="width:18px;height:18px;accent-color:var(--ocean-bright);cursor:pointer;flex-shrink:0" />
+                <label for="giftWrapCheck" style="cursor:pointer">
+                    <div class="gift-label">Gift Wrap These Items?</div>
+                    <div class="gift-sublabel">This is perfect for gifting. We'll wrap your order beautifully :)</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="checkout-submit">
+            <a asp-page="/Cart" class="btn-ocean-outline">← Back to Cart</a>
+            <input type="submit" class="btn-ocean-primary" value="Complete Order →" />
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

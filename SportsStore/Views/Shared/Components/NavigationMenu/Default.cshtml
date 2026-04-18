@@ -1,0 +1,16 @@
+@model IEnumerable<string>
+
+<a class="nav-cat @(ViewBag.SelectedCategory == null ? "btn-primary" : "")"
+   asp-action="Index" asp-controller="Home" asp-route-category="">
+    All
+</a>
+
+@foreach (string category in Model ?? Enumerable.Empty<string>())
+{
+    <a class="nav-cat @(category == ViewBag.SelectedCategory ? "btn-primary" : "")"
+       asp-action="Index" asp-controller="Home"
+       asp-route-category="@category"
+       asp-route-productPage="1">
+        @category
+    </a>
+}

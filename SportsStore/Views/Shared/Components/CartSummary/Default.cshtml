@@ -1,0 +1,9 @@
+@model Cart
+@if (Model.Lines.Count() > 0)
+{
+    <small>@Model.Lines.Sum(x => x.Quantity) item(s) &mdash; @Model.ComputeTotalValue().ToString("c")</small>
+}
+else
+{
+    <small>Empty</small>
+}
